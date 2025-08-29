@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Validation Test</title>
+  </head>
+  <body>
+    <script>
+      // Copy the validation function from script.js to test it
+      function getValidationError(tag) {
+        const parts = tag.split(":");
+        if (parts.length !== 2 || !parts[0].trim() || !parts[1].trim()) {
+          return "Please use tag format: key:value (e.g., env:prd)";
+        }
+
+        const key = parts[0].trim().toLowerCase();
+        const value = parts[1].trim().toLowerCase();
+
+        // Check for restricted env values
+        if (key === "env") {
+          const allowedEnvValues = ["dvm", "tsm", "tsr", "prd"];
+          if (!allowedEnvValues.includes(value)) {
+            return `Environment value "${parts[1].trim()}" is not allowed. Use: dvm, tsm, tsr, or prd`;
+          }
+        }
+
+        // Check for restricted vertical:company-name values
+        if (key === "vertical" && value.startsWith("company-")) {
+          const companyName = value.substring(8); // Remove "company-" prefix
+          const allowedCompanies = ["apartment", "loopnet", "homes", "costar"];
+          if (!allowedCompanies.includes(companyName)) {
+            return `Company name "${companyName}" is not allowed. Use: apartment, loopnet, homes, or costar`;
+          }
+        }
+
+        return null;
+      }
+
+      // Test cases
+      console.log("=== Testing Vertical Company Validation ===");
+
+      // Valid cases
+      console.log(
+        "vertical:company-apartment:",
+        getValidationError("vertical:company-apartment")
+      ); // Should be null
+      console.log(
+        "vertical:company-loopnet:",
+        getValidationError("vertical:company-loopnet")
+      ); // Should be null
+      console.log(
+        "vertical:company-homes:",
+        getValidationError("vertical:company-homes")
+      ); // Should be null
+      console.log(
+        "vertical:company-costar:",
+        getValidationError("vertical:company-costar")
+      ); // Should be null
+
+      // Invalid cases
+      console.log(
+        "vertical:company-invalid:",
+        getValidationError("vertical:company-invalid")
+      ); // Should show error
+      console.log(
+        "vertical:company-facebook:",
+        getValidationError("vertical:company-facebook")
+      ); // Should show error
+
+      // Non-company vertical tags (should pass)
+      console.log("vertical:retail:", getValidationError("vertical:retail")); // Should be null
+      console.log(
+        "vertical:enterprise:",
+        getValidationError("vertical:enterprise")
+      ); // Should be null
+
+      // Environment validation (existing)
+      console.log("env:prd:", getValidationError("env:prd")); // Should be null
+      console.log("env:invalid:", getValidationError("env:invalid")); // Should show error
+    </script>
+  </body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tag Library - Table View</title>
+
+    <!-- Link to your CSS -->
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="table-view.css" />
+  </head>
+  <body>
+    <main>
+      <header class="page-header">
+        <h1>Tag Library - Table View</h1>
+        <div class="nav-links">
+          <a href="index.html" class="nav-btn">← Back to Tag Manager</a>
+          <a href="#" onclick="tableView.exportTableAsCSV()" class="nav-btn"
+            >📊 Export CSV</a
+          >
+        </div>
+      </header>
+
+      <!-- Search and Filter Section -->
+      <div class="table-controls">
+        <div class="search-controls">
+          <input
+            type="text"
+            id="table-search"
+            placeholder="Search tags..."
+            aria-label="Search tags in table"
+          />
+          <select id="category-filter" aria-label="Filter by category">
+            <option value="">All Categories</option>
+            <option value="Environment">Environment</option>
+            <option value="Region">Region</option>
+            <option value="Vertical">Vertical/Business Unit</option>
+            <option value="Application">Application</option>
+            <option value="Team">Team/Owner</option>
+            <option value="Cost">Cost Center</option>
+            <option value="Compliance">Compliance</option>
+            <option value="Backup">Backup</option>
+            <option value="Security">Security</option>
+            <option value="Project">Project</option>
+            <option value="Custom">Custom</option>
+          </select>
+          <button id="clear-filters" type="button">Clear Filters</button>
+        </div>
+
+        <div class="table-stats">
+          <span id="table-count">0 tags</span>
+          <span id="table-filtered-count" style="display: none"></span>
+        </div>
+      </div>
+
+      <!-- Table View -->
+      <div class="table-container">
+        <table id="tags-table" class="tags-table">
+          <thead>
+            <tr>
+              <th class="sortable" data-column="id">
+                ID <span class="sort-indicator"></span>
+              </th>
+              <th class="sortable" data-column="label">
+                Tag Name <span class="sort-indicator"></span>
+              </th>
+              <th class="sortable" data-column="key">
+                Key <span class="sort-indicator"></span>
+              </th>
+              <th class="sortable" data-column="value">
+                Value <span class="sort-indicator"></span>
+              </th>
+              <th class="sortable" data-column="category">
+                Category <span class="sort-indicator"></span>
+              </th>
+              <th class="sortable" data-column="created">
+                Created <span class="sort-indicator"></span>
+              </th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="table-body">
+            <!-- Table rows will be populated by JavaScript -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Empty state for table -->
+      <div id="table-empty-state" style="display: none">
+        <p>
+          No tags found. <a href="index.html">Add some tags</a> to see them
+          here!
+        </p>
+      </div>
+
+      <!-- Table Summary -->
+      <div class="table-summary">
+        <h3>Category Summary</h3>
+        <div id="category-summary" class="category-grid">
+          <!-- Category counts will be populated by JavaScript -->
+        </div>
+      </div>
+    </main>
+
+    <!-- Link to table view JS -->
+    <script src="table-view.js"></script>
+  </body>
+</html>
